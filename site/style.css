@@ -1,0 +1,46 @@
+/* Arc's measured dark theme. See ../DESIGN.md for the unmodified source. */
+:root {
+  color-scheme: dark;
+  --canvas: #0b0b0b;
+  --ink: #fff;
+  --accent: #0047ff;
+  --muted: #9f9f9f;
+  --hairline: #000;
+  --section: 40px;
+  --band: 48px;
+  --system: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--system); }
+main { max-width: 1069px; margin-inline: auto; padding: clamp(64px, 12vh, 120px) 24px var(--band); text-align: center; }
+.intro { margin: 0 auto var(--section); }
+h1 { margin: 0; font-family: "Exposure VAR", var(--system); font-size: clamp(47px, 9.4vw, 76px); font-weight: 600; line-height: 1.13; letter-spacing: -2.43px; }
+h1 span { color: var(--accent); }
+.intro p { margin: 16px auto 0; max-width: 46ch; font-family: "ABC Oracle", var(--system); color: var(--muted); font-size: 17px; font-weight: 350; line-height: 1.54; letter-spacing: -.25px; text-wrap: balance; }
+hr { margin: 0 auto; width: min(100%, 540px); border: 0; border-top: 1px solid color-mix(in srgb, var(--hairline) 80%, var(--ink)); }
+.app { display: grid; justify-items: center; padding: var(--band) 0; }
+.icon { display: block; margin-bottom: 24px; }
+.actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.download, .read-more { display: inline-flex; min-height: 50px; gap: 10px; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 12px; font: 500 16px/1.28 "ABC Oracle", var(--system); text-decoration: none; }
+.download { color: #fff; background: var(--accent); }
+.download:hover { background: #3139fb; }
+.read-more { color: var(--ink); background: rgb(255 255 255 / .12); }
+.read-more:hover { background: rgb(255 255 255 / .24); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.details { max-width: 540px; margin: 20px auto 0; padding: var(--band) 0 0; border-top: 1px solid #333; text-align: left; scroll-margin-top: 24px; }
+.details h2 { margin: 0 0 24px; font-size: clamp(30px, 6vw, 45.51px); line-height: 1.06; letter-spacing: -1.82px; }
+.details h2 span { color: var(--accent); }
+.thoughts { display: grid; gap: 12px; }
+.thoughts p { margin: 0; color: #fffcec; font: 350 17px/1.54 "ABC Oracle", var(--system); letter-spacing: -.25px; }
+.metrics { margin: 40px 0 24px; }
+.metrics h3 { margin: 0 0 12px; font-size: 20px; font-weight: 500; }
+.metrics table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.metrics th, .metrics td { padding: 10px 0 10px 8px; border-bottom: 1px solid #333; font-weight: 500; text-align: right; white-space: nowrap; }
+.metrics tr > :first-child { padding-left: 0; text-align: left; }
+.metrics thead, #bench-note { color: var(--muted); }
+#bench-note { font-size: 13px; line-height: 1.55; }
+.source { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; color: var(--ink); text-underline-offset: 4px; font-size: 14px; }
+.compatibility, .preview { margin: 12px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .4px; color: var(--muted); }
+.preview { margin-top: 4px; font-weight: 400; letter-spacing: 0; }
+@media (min-width: 768px) { main { padding-inline: 61px; } }
+@media (min-width: 1024px) { main { padding-inline: 82px; } }

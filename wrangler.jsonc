@@ -1,0 +1,8 @@
+{
+  "name": "nois-site",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "nois.sigma-inc.work", "custom_domain": true }],
+  "assets": { "directory": "./site" }
+}

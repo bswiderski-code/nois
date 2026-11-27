@@ -1,0 +1,22 @@
+
+default: 130 samples, 158.8s elapsed
+phase          N   footprint MiB median [min, max]  RSS MiB median    CPU% median / avg / max
+cold_idle      15     7.90 [7.90, 8.29]         28.98    0.012 / 0.203 / 1.285
+playing        65    11.62 [11.60, 11.72]         37.15    0.358 / 0.358 / 0.543
+  3,311,172 render frames over 68.9s, 48,067 frames/s
+stopped        15    11.70 [11.62, 11.76]         37.26    0.015 / 0.024 / 0.087
+cycle_stopped  20    12.15 [11.81, 12.31]         35.21    —
+post_cycles    15    12.25 [12.25, 12.31]         35.29    0.018 / 0.019 / 0.034
+  cycle 1 → 20 footprint: 11.81 → 12.31 MiB; first 5 → last 5 median: 12.00 → 12.31 MiB
+  stopped − cold: +3.80 MiB; post-cycles − stopped: +0.56 MiB; playing − stopped: -0.08 MiB
+
+media-off: 130 samples, 159.1s elapsed
+phase          N   footprint MiB median [min, max]  RSS MiB median    CPU% median / avg / max
+cold_idle      15     7.88 [7.88, 7.91]         28.98    0.018 / 0.171 / 1.014
+playing        65     9.79 [9.78, 9.82]         32.24    0.374 / 0.373 / 0.451
+  3,321,774 render frames over 69.1s, 48,063 frames/s
+stopped        15     9.74 [9.74, 9.74]         32.21    0.013 / 0.023 / 0.134
+cycle_stopped  20    10.21 [9.94, 10.27]         32.68    —
+post_cycles    15    10.21 [10.21, 10.24]         32.69    0.018 / 0.018 / 0.035
+  cycle 1 → 20 footprint: 9.94 → 10.27 MiB; first 5 → last 5 median: 10.07 → 10.26 MiB
+  stopped − cold: +1.86 MiB; post-cycles − stopped: +0.48 MiB; playing − stopped: +0.05 MiB
