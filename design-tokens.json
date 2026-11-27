@@ -1,0 +1,688 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Arc's design system embodies a bold, forward-thinking identity centred on\nvibrant digital energy and precision. The aesthetic combines deep,\nhigh-contrast dark backgrounds with striking accents rendered in pure white\nand electric blue, creating a visual language that feels both modern and\nintensely focused. The typography employs a diverse font family stack—from\nexpressive display typefaces like Exposure and Marlin to precise system\nfonts—reinforcing Arc's positioning as a technology product with personality.\nThe system embraces negative space, deliberate colour blocking, and minimal\nornamentation, allowing content and interaction to take centre stage.\nGradients are subtle and decorative rather than structural, applied sparingly\nto section backgrounds. The overall mood is confident, accessible, and\nunapologetically bold—designed for users who demand clarity and visual\nsophistication from their tools.\n",
+  "color": {
+    "$type": "color",
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0.278,
+          1
+        ],
+        "hex": "#0047ff"
+      }
+    },
+    "canvas": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.043,
+          0.043,
+          0.043
+        ],
+        "hex": "#0b0b0b"
+      }
+    },
+    "surface-alt": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.192,
+          0.224,
+          0.984
+        ],
+        "hex": "#3139fb"
+      }
+    },
+    "on-primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.133,
+          0.133,
+          0.133
+        ],
+        "hex": "#222222"
+      }
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "body": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.988,
+          0.925
+        ],
+        "hex": "#fffcec"
+      }
+    },
+    "muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.624,
+          0.624,
+          0.624
+        ],
+        "hex": "#9f9f9f"
+      }
+    },
+    "faint": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.498,
+          0.498,
+          0.498
+        ],
+        "hex": "#7f7f7f"
+      }
+    },
+    "hairline": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "hex": "#000000"
+      }
+    },
+    "accent-1": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.431,
+          0.365,
+          0.749
+        ],
+        "hex": "#6e5dbf"
+      }
+    },
+    "accent-2": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.153,
+          0.008,
+          0.761
+        ],
+        "hex": "#2702c2"
+      }
+    },
+    "accent-3": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.235,
+          0.235,
+          0.263
+        ],
+        "hex": "#3c3c43"
+      }
+    },
+    "neutral-1": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.102,
+          0.102,
+          0.102
+        ],
+        "hex": "#1a1a1a"
+      }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "xxs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "xxl": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "xxxl": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "section": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "band": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    }
+  },
+  "rounded": {
+    "$type": "dimension",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "full": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      }
+    }
+  },
+  "typography": {
+    "display-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Exposure VAR",
+        "fontSize": {
+          "value": 76,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": -2.43,
+          "unit": "px"
+        }
+      }
+    },
+    "display-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Marlin",
+        "fontSize": {
+          "value": 67,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": -2.68,
+          "unit": "px"
+        }
+      }
+    },
+    "display-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Exposure VAR",
+        "fontSize": {
+          "value": 64,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": -1.92,
+          "unit": "px"
+        }
+      }
+    },
+    "display-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Marlin Soft SQ",
+        "fontSize": {
+          "value": 45.51,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": -1.82,
+          "unit": "px"
+        }
+      }
+    },
+    "heading-xxl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Oracle",
+        "fontSize": {
+          "value": 38,
+          "unit": "px"
+        },
+        "fontWeight": 350,
+        "letterSpacing": {
+          "value": -1.14,
+          "unit": "px"
+        }
+      }
+    },
+    "heading-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system",
+        "fontSize": {
+          "value": 36,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "heading-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system",
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "heading-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system",
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "heading-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Oracle",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
+        "fontWeight": 350,
+        "letterSpacing": {
+          "value": -0.4,
+          "unit": "px"
+        }
+      }
+    },
+    "heading-xs": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Oracle",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 350,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "body-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Oracle",
+        "fontSize": {
+          "value": 22,
+          "unit": "px"
+        },
+        "fontWeight": 350,
+        "letterSpacing": {
+          "value": -0.66,
+          "unit": "px"
+        }
+      }
+    },
+    "body-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Oracle",
+        "fontSize": {
+          "value": 21,
+          "unit": "px"
+        },
+        "fontWeight": 350,
+        "letterSpacing": {
+          "value": -0.63,
+          "unit": "px"
+        }
+      }
+    },
+    "body-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Oracle",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
+        "fontWeight": 350,
+        "letterSpacing": {
+          "value": -0.6,
+          "unit": "px"
+        }
+      }
+    },
+    "body-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Oracle",
+        "fontSize": {
+          "value": 17,
+          "unit": "px"
+        },
+        "fontWeight": 350,
+        "letterSpacing": {
+          "value": -0.25,
+          "unit": "px"
+        }
+      }
+    },
+    "body-sm-tight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Oracle",
+        "fontSize": {
+          "value": 17,
+          "unit": "px"
+        },
+        "fontWeight": 350,
+        "letterSpacing": {
+          "value": -0.51,
+          "unit": "px"
+        }
+      }
+    },
+    "body-sm-strong": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Oracle",
+        "fontSize": {
+          "value": 17,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": -0.51,
+          "unit": "px"
+        }
+      }
+    },
+    "nav": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Marlin Soft SQ",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "letterSpacing": {
+          "value": -0.28,
+          "unit": "px"
+        }
+      }
+    },
+    "button-xl": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Oracle",
+        "fontSize": {
+          "value": 22,
+          "unit": "px"
+        },
+        "fontWeight": 350,
+        "letterSpacing": {
+          "value": -0.44,
+          "unit": "px"
+        }
+      }
+    },
+    "button-lg": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": -0.14,
+          "unit": "px"
+        }
+      }
+    },
+    "button-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system",
+        "fontSize": {
+          "value": 13.3333,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "button-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "caption-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "InterVariable",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": 0.4,
+          "unit": "px"
+        }
+      }
+    },
+    "caption-xs": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "-apple-system",
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "letterSpacing": {
+          "value": -0.44,
+          "unit": "px"
+        }
+      }
+    },
+    "code-md": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Favorit Mono",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "code-md-strong": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Favorit Mono",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "code-sm": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Favorit Mono",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 1.82,
+          "unit": "px"
+        }
+      }
+    },
+    "code-sm-tight": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Favorit Mono",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 1.82,
+          "unit": "px"
+        }
+      }
+    },
+    "code-xs": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "ABC Favorit Mono",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": 0.4,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}

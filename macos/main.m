@@ -12,7 +12,7 @@ extern Noise *bn_new(double rate, bool monitor, bool white, uint32_t hz);
 extern void bn_sound(const Noise *noise, bool white, uint32_t hz);
 extern void bn_free(Noise *noise);
 extern void bn_set(const Noise *noise, uint32_t percent, bool playing);
-extern void bn_render(const Noise *noise, float *output, uint32_t count);
+extern bool bn_render(const Noise *noise, float *output, uint32_t count);
 extern uint32_t bn_frames(const Noise *noise);
 
 @interface BrownVoice : NSObject {
@@ -71,7 +71,10 @@ extern uint32_t bn_frames(const Noise *noise);
         _failure = @"No audio output available";
         return NO;
     }
-    AVAudioFormat *format = [[AVAudioFormat alloc] initStandardFormatWithSampleRate:48000 channels:1];
+    // Skip 48 → 44.1 kHz conversion on common outputs without moving synthesis
+    // up to a high-resolution device's more expensive native clock.
+    double sampleRate = hardware.sampleRate == 44100 ? 44100 : 48000;
+    AVAudioFormat *format = [[AVAudioFormat alloc] initStandardFormatWithSampleRate:sampleRate channels:1];
     BrownVoice *voice = [BrownVoice new];
     voice->noise = bn_new(format.sampleRate, _meter, _white, (uint32_t)_cutoff);
     if (!voice->noise) {
@@ -85,8 +88,7 @@ extern uint32_t bn_frames(const Noise *noise);
             buffers->mBuffers[0].mDataByteSize < frames * sizeof(float)) {
             return kAudio_ParamError;
         }
-        *isSilence = NO;
-        bn_render(voice->noise, buffers->mBuffers[0].mData, frames);
+        *isSilence = bn_render(voice->noise, buffers->mBuffers[0].mData, frames);
         return noErr;
     }];
     [engine attachNode:source];
@@ -178,6 +180,12 @@ static NSString *CutoffName(NSUInteger hz) {
 }
 static BOOL ValidCutoff(NSInteger hz) { return hz == 0 || (hz >= 40 && hz <= 20000); }
 
+static BOOL IsInstalledInApplications(void) {
+    NSString *path = NSBundle.mainBundle.bundleURL.URLByResolvingSymlinksInPath.path;
+    NSString *userApps = [NSHomeDirectory() stringByAppendingPathComponent:@"Applications/"];
+    return [path hasPrefix:@"/Applications/"] || [path hasPrefix:userApps];
+}
+
 static void ActivateApp(void) {
     if (@available(macOS 14.0, *)) [NSApp activate];
     else {
@@ -263,7 +271,7 @@ static NSString *KeyName(NSEvent *event) {
 }
 @end
 
-@interface BrownApp : NSObject <NSApplicationDelegate, NSMenuDelegate, NSWindowDelegate>
+@interface BrownApp : NSObject <NSApplicationDelegate, NSWindowDelegate>
 - (instancetype)initWithTestMode:(BOOL)testing;
 - (void)performAction:(Action)action;
 @end
@@ -293,7 +301,7 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     NSMenuItem *_quieterItem;
     NSMenuItem *_louderItem;
     NSMenuItem *_errorItem;
-    NSMenuItem *_editItem;
+    NSMenuItem *_settingsItem;
     NSMenuItem *_soundItem;
     NSMenuItem *_brownItem;
     NSMenuItem *_whiteItem;
@@ -308,6 +316,9 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     NSButton *_shortcutButtons[ActionCount];
     NSButton *_clearButton;
     NSButton *_mediaButton;
+    NSSwitch *_loginSwitch;
+    NSTextField *_loginHint;
+    SMAppServiceStatus _testLoginStatus;
     NSTextField *_prompt;
     Action _recording;
     NSArray<MPRemoteCommand *> *_commands;
@@ -407,7 +418,6 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     _status = [NSStatusBar.systemStatusBar statusItemWithLength:29];
     NSMenu *menu = [NSMenu new];
     menu.autoenablesItems = NO;
-    menu.delegate = self;
     _toggleItem = [self item:@"Play Noise" action:@selector(toggle:) menu:menu];
     [menu addItem:NSMenuItem.separatorItem];
     _levelItem = [self item:@"" action:NULL menu:menu];
@@ -440,8 +450,8 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     NSMenuItem *custom = [self item:@"Custom…" action:@selector(editCutoff:) menu:sound];
     custom.tag = customCutoffTag;
     [_cutoffItems addObject:custom];
-    _editItem = [self item:@"Edit Shortcuts…" action:@selector(editShortcuts:) menu:menu];
-    _editItem.image = Symbol(@"keyboard", @"Keyboard shortcuts", 13);
+    _settingsItem = [self item:@"Settings…" action:@selector(openSettings:) menu:menu];
+    _settingsItem.image = Symbol(@"gearshape", @"Settings", 13);
     [self item:@"Quit Nois" action:@selector(quit:) menu:menu].image = Symbol(@"power", @"Quit", 13);
     _status.menu = menu;
     [self updateMenu];
@@ -454,9 +464,7 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     [_status.button setAccessibilityLabel:_status.button.toolTip];
     _toggleItem.image = playing ? _pauseSymbol : _playSymbol;
     _toggleItem.title = playing ? @"Stop Noise" : @"Play Noise";
-    _levelItem.title = [NSString stringWithFormat:@"Volume: %lu%%", (unsigned long)_level];
-    _quieterItem.enabled = _level > 0;
-    _louderItem.enabled = _level < 100;
+    [self updateVolumeMenu];
     _errorItem.title = _audio.failure ?: @"";
     _errorItem.hidden = !_audio.failure;
     _brownItem.state = _white ? NSControlStateValueOff : NSControlStateValueOn;
@@ -473,23 +481,32 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     custom.title = preset ? @"Custom…" : [NSString stringWithFormat:@"Custom… (%@)", CutoffName(_cutoff)];
 }
 
-- (void)saveSound {
-    [_prefs setBool:_white forKey:@"WhiteNoise"];
-    [_prefs setInteger:(NSInteger)_cutoff forKey:@"CutoffHz"];
+- (void)updateVolumeMenu {
+    _levelItem.title = [NSString stringWithFormat:@"Volume: %lu%%", (unsigned long)_level];
+    _quieterItem.enabled = _level > 0;
+    _louderItem.enabled = _level < 100;
+}
+
+- (void)applySound {
     [_audio setWhite:_white cutoff:_cutoff];
     [self updateMenu];
-    if (_nowPlaying) [self publishNowPlaying:@(_audio.active)];
 }
 
 - (void)selectNoise:(NSMenuItem *)sender {
-    _white = sender == _whiteItem;
-    [self saveSound];
+    BOOL white = sender == _whiteItem;
+    if (white == _white) return;
+    _white = white;
+    [_prefs setBool:white forKey:@"WhiteNoise"];
+    [self applySound];
+    if (_nowPlaying) [self publishNowPlaying:@(_audio.active)];
 }
 
 - (BOOL)applyCutoff:(NSInteger)cutoff {
     if (!ValidCutoff(cutoff)) return NO;
+    if ((NSUInteger)cutoff == _cutoff) return YES;
     _cutoff = (NSUInteger)cutoff;
-    [self saveSound];
+    [_prefs setInteger:cutoff forKey:@"CutoffHz"];
+    [self applySound];
     return YES;
 }
 
@@ -516,8 +533,6 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     }
 }
 
-- (void)menuWillOpen:(NSMenu *)menu __unused { [self updateMenu]; }
-
 - (BOOL)changePlayback:(Transport)transport {
     BOOL wasPlaying = _audio.active;
     BOOL play = transport == MediaToggle ? !wasPlaying : transport == MediaPlay;
@@ -539,10 +554,12 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
         [self changePlayback:MediaToggle];
         return;
     }
-    _level = action == Quieter ? (_level >= 5 ? _level - 5 : 0) : MIN(_level + 5, 100);
-    [_prefs setInteger:(NSInteger)_level forKey:@"Volume"];
-    [_audio setLevel:_level];
-    [self updateMenu];
+    NSUInteger level = action == Quieter ? (_level >= 5 ? _level - 5 : 0) : MIN(_level + 5, 100);
+    if (level == _level) return;
+    _level = level;
+    [_prefs setInteger:(NSInteger)level forKey:@"Volume"];
+    [_audio setLevel:level];
+    [self updateVolumeMenu];
 }
 
 - (void)toggle:(id)sender __unused { [self performAction:Toggle]; }
@@ -564,16 +581,20 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     _mediaButton.state = [_prefs boolForKey:@"UseMediaKey"] ? NSControlStateValueOn : NSControlStateValueOff;
 }
 
-- (void)editShortcuts:(id)sender __unused {
-    if (_panel) { [_panel makeKeyAndOrderFront:nil]; return; }
-    _panel = [[ShortcutPanel alloc] initWithContentRect:NSMakeRect(0, 0, 396, 274)
+- (void)openSettings:(id)sender __unused {
+    if (_panel) {
+        [self refreshLoginSetting];
+        if (!_testing) { ActivateApp(); [_panel makeKeyAndOrderFront:nil]; }
+        return;
+    }
+    _panel = [[ShortcutPanel alloc] initWithContentRect:NSMakeRect(0, 0, 396, 339)
         styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable backing:NSBackingStoreBuffered defer:NO];
-    _panel.title = @"Nois Shortcuts";
+    _panel.title = @"Nois Settings";
     _panel.delegate = self;
     _panel.releasedWhenClosed = NO;
     _panel.floatingPanel = YES;
     for (NSUInteger i = 0; i < ActionCount; ++i) {
-        CGFloat y = 230 - i * 35;
+        CGFloat y = 295 - i * 35;
         NSImageView *glyph = [NSImageView imageViewWithImage:Symbol(actionSymbols[i], labels[i], 15)];
         glyph.contentTintColor = NSColor.secondaryLabelColor;
         glyph.frame = NSMakeRect(20, y + 1, 23, 24);
@@ -591,19 +612,32 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     _prompt = [NSTextField wrappingLabelWithString:@"Click a shortcut, then press the new keys."];
     _prompt.font = [NSFont systemFontOfSize:12];
     _prompt.textColor = NSColor.secondaryLabelColor;
-    _prompt.frame = NSMakeRect(20, 112, 356, 39);
+    _prompt.frame = NSMakeRect(20, 177, 356, 39);
     [_panel.contentView addSubview:_prompt];
-    NSBox *line = [[NSBox alloc] initWithFrame:NSMakeRect(20, 105, 356, 1)];
+    NSBox *line = [[NSBox alloc] initWithFrame:NSMakeRect(20, 170, 356, 1)];
     line.boxType = NSBoxSeparator;
     [_panel.contentView addSubview:line];
     _mediaButton = [NSButton checkboxWithTitle:@"Use the macOS Play/Pause key (⏯)" target:self action:@selector(changeMediaKey:)];
-    _mediaButton.frame = NSMakeRect(20, 74, 356, 22);
+    _mediaButton.frame = NSMakeRect(20, 139, 356, 22);
     [_panel.contentView addSubview:_mediaButton];
     NSTextField *mediaHint = [NSTextField labelWithString:@"Works when macOS selects Nois in Now Playing."];
     mediaHint.font = [NSFont systemFontOfSize:11];
     mediaHint.textColor = NSColor.secondaryLabelColor;
-    mediaHint.frame = NSMakeRect(37, 54, 339, 17);
+    mediaHint.frame = NSMakeRect(37, 119, 339, 17);
     [_panel.contentView addSubview:mediaHint];
+    NSTextField *loginLabel = [NSTextField labelWithString:@"Open at Login"];
+    loginLabel.frame = NSMakeRect(20, 84, 290, 20);
+    [_panel.contentView addSubview:loginLabel];
+    _loginSwitch = [[NSSwitch alloc] initWithFrame:NSMakeRect(328, 79, 48, 27)];
+    _loginSwitch.target = self;
+    _loginSwitch.action = @selector(changeLoginSetting:);
+    [_loginSwitch setAccessibilityLabel:@"Open at Login"];
+    [_panel.contentView addSubview:_loginSwitch];
+    _loginHint = [NSTextField wrappingLabelWithString:@""];
+    _loginHint.font = [NSFont systemFontOfSize:11];
+    _loginHint.textColor = NSColor.secondaryLabelColor;
+    _loginHint.frame = NSMakeRect(20, 44, 356, 34);
+    [_panel.contentView addSubview:_loginHint];
     _clearButton = [NSButton buttonWithTitle:@"Clear Selected" target:self action:@selector(clearShortcut:)];
     _clearButton.frame = NSMakeRect(17, 14, 126, 28);
     [_panel.contentView addSubview:_clearButton];
@@ -612,6 +646,7 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     done.keyEquivalent = @"\r";
     [_panel.contentView addSubview:done];
     [self refreshShortcutEditor];
+    [self refreshLoginSetting];
     [_panel center];
     if (_testing) return;
     ActivateApp();
@@ -675,6 +710,10 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
 
 - (void)closeEditor:(id)sender __unused { [_panel close]; }
 
+- (void)windowDidBecomeKey:(NSNotification *)notification {
+    if (notification.object == _panel) [self refreshLoginSetting];
+}
+
 - (void)windowDidResignKey:(NSNotification *)notification {
     if (notification.object == _panel && _recording != ActionCount) [self finishRecording:@"No changes made."];
 }
@@ -687,6 +726,8 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     _prompt = nil;
     _clearButton = nil;
     _mediaButton = nil;
+    _loginSwitch = nil;
+    _loginHint = nil;
     for (NSUInteger i = 0; i < ActionCount; ++i) _shortcutButtons[i] = nil;
 }
 
@@ -773,6 +814,45 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     _nowPlaying.playbackState = playing.boolValue ? MPNowPlayingPlaybackStatePlaying : MPNowPlayingPlaybackStatePaused;
 }
 
+- (SMAppServiceStatus)loginStatus {
+    return _testing ? _testLoginStatus : SMAppService.mainAppService.status;
+}
+
+- (void)refreshLoginSetting {
+    if (!_loginSwitch) return;
+    BOOL installed = _testing || IsInstalledInApplications();
+    SMAppServiceStatus status = installed ? [self loginStatus] : SMAppServiceStatusNotFound;
+    _loginSwitch.enabled = installed;
+    _loginSwitch.state = status == SMAppServiceStatusEnabled || status == SMAppServiceStatusRequiresApproval
+        ? NSControlStateValueOn : NSControlStateValueOff;
+    if (!installed) _loginHint.stringValue = @"Move Nois to Applications to use this setting.";
+    else if (status == SMAppServiceStatusRequiresApproval)
+        _loginHint.stringValue = @"Waiting for approval in System Settings → General → Login Items & Extensions.";
+    else _loginHint.stringValue = @"Nois opens in the menu bar without starting playback.";
+}
+
+- (void)changeLoginSetting:(NSSwitch *)sender {
+    if (!_testing && !IsInstalledInApplications()) {
+        [self refreshLoginSetting];
+        return;
+    }
+    BOOL enable = sender.state == NSControlStateValueOn;
+    SMAppServiceStatus before = [self loginStatus];
+    BOOL registered = before == SMAppServiceStatusEnabled || before == SMAppServiceStatusRequiresApproval;
+    NSError *error = nil;
+    if (registered != enable) {
+        if (_testing) _testLoginStatus = enable ? SMAppServiceStatusEnabled : SMAppServiceStatusNotRegistered;
+        else if (enable) [SMAppService.mainAppService registerAndReturnError:&error];
+        else [SMAppService.mainAppService unregisterAndReturnError:&error];
+    }
+    [self refreshLoginSetting];
+    if (error) {
+        NSLog(@"Nois login setting: %@", error);
+        if ((sender.state == NSControlStateValueOn) != enable)
+            _loginHint.stringValue = @"Couldn’t update Open at Login. Check Login Items in System Settings.";
+    }
+}
+
 - (void)changeMediaKey:(NSButton *)sender {
     [_prefs setBool:sender.state == NSControlStateValueOn forKey:@"UseMediaKey"];
     [self syncNowPlaying];
@@ -790,10 +870,7 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
 }
 
 - (void)offerLoginItem {
-    NSURL *url = NSBundle.mainBundle.bundleURL.URLByResolvingSymlinksInPath;
-    BOOL inApplications = [url.path hasPrefix:@"/Applications/"] ||
-        [url.path hasPrefix:[NSHomeDirectory() stringByAppendingPathComponent:@"Applications/"]];
-    if (!inApplications || [_prefs boolForKey:@"DidOfferLoginItem"]) return;
+    if (!IsInstalledInApplications() || [_prefs boolForKey:@"DidOfferLoginItem"]) return;
     [_prefs setBool:YES forKey:@"DidOfferLoginItem"];
     SMAppService *service = SMAppService.mainAppService;
     if (service.status == SMAppServiceStatusEnabled || service.status == SMAppServiceStatusRequiresApproval) return;
@@ -850,7 +927,7 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
         VERIFY(!window.isVisible || window == _status.button.window || window.level == NSStatusWindowLevel,
                "no visible main window (AppKit status windows allowed)");
     }
-    VERIFY(_status.button.image == _idleArtwork && _idleArtwork.isTemplate && _toggleItem.image && _editItem.image &&
+    VERIFY(_status.button.image == _idleArtwork && _idleArtwork.isTemplate && _toggleItem.image && _settingsItem.image &&
            _quieterItem.image && _louderItem.image && [_toggleItem.title isEqualToString:@"Play Noise"],
            "custom status art and menu symbols load, starts stopped");
     VERIFY(!_commands && [_prefs boolForKey:@"UseMediaKey"], "native media is enabled but no idle takeover");
@@ -875,9 +952,25 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
     VERIFY([self testHotKey:Quieter] == noErr && _level == 35, "dispatch quieter Carbon event");
     VERIFY([NSApp sendAction:_quieterItem.action to:_quieterItem.target from:_quieterItem] &&
            _level == 30 && [_levelItem.title isEqualToString:@"Volume: 30%"], "menu action updates level");
-    VERIFY([NSApp sendAction:_editItem.action to:self from:_editItem] && _panel &&
-           _shortcutButtons[Toggle] && _shortcutButtons[Quieter] && _shortcutButtons[Louder],
-           "one editor presents all three shortcuts");
+    VERIFY([_settingsItem.title isEqualToString:@"Settings…"] &&
+           [NSApp sendAction:_settingsItem.action to:self from:_settingsItem] &&
+           [_panel.title isEqualToString:@"Nois Settings"] &&
+           _shortcutButtons[Toggle] && _shortcutButtons[Quieter] && _shortcutButtons[Louder] && _mediaButton,
+           "Settings retains all three shortcuts and media controls");
+    VERIFY(_loginSwitch.enabled && _loginSwitch.state == NSControlStateValueOff &&
+           [_loginHint.stringValue containsString:@"without starting playback"], "Open at Login starts off in test");
+    _loginSwitch.state = NSControlStateValueOn;
+    VERIFY([NSApp sendAction:_loginSwitch.action to:self from:_loginSwitch] &&
+           _loginSwitch.state == NSControlStateValueOn && [self loginStatus] == SMAppServiceStatusEnabled,
+           "Settings switch requests login registration and reflects its state");
+    _loginSwitch.state = NSControlStateValueOff;
+    VERIFY([NSApp sendAction:_loginSwitch.action to:self from:_loginSwitch] &&
+           _loginSwitch.state == NSControlStateValueOff && [self loginStatus] == SMAppServiceStatusNotRegistered,
+           "Settings switch requests login removal and reflects its state");
+    _testLoginStatus = SMAppServiceStatusRequiresApproval;
+    [self refreshLoginSetting];
+    VERIFY(_loginSwitch.state == NSControlStateValueOn && [_loginHint.stringValue containsString:@"Waiting for approval"],
+           "Settings shows pending system approval");
     [_shortcutButtons[Toggle] performClick:nil];
     VERIFY(_recording == Toggle && [_shortcutButtons[Toggle].title isEqualToString:@"Press keys…"], "click starts recording");
     VERIFY([self assignShortcut:[self shortcutFor:Louder] at:Toggle] != nil, "reject duplicate shortcut");
@@ -918,7 +1011,7 @@ static OSStatus HotKeyPressed(EventHandlerCallRef next __unused, EventRef event,
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 330 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
             VERIFY(!self->_audio.running && self->_audio.renderedFrames == 0 &&
                    [self->_toggleItem.title isEqualToString:@"Play Noise"], "stopped releases audio engine");
-            [self editShortcuts:nil];
+            [self openSettings:nil];
             [self->_mediaButton performClick:nil];
             VERIFY(![self->_prefs boolForKey:@"UseMediaKey"] && !self->_commands && !self->_nowPlaying,
                    "disable media key from editor and remove handlers");

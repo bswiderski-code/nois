@@ -26,7 +26,7 @@ for arch in "${architectures[@]}"; do
     cargo build --release --offline --locked --target "$target"
     part="$stage/Nois-$arch"
     xcrun --sdk macosx clang -arch "$arch" -fobjc-arc -fblocks -Os -Wall -Wextra -Werror \
-        -mmacosx-version-min="$MACOSX_DEPLOYMENT_TARGET" -Wl,-dead_strip \
+        -mmacosx-version-min="$MACOSX_DEPLOYMENT_TARGET" -Wl,-dead_strip,-exported_symbol,_main \
         -framework AppKit -framework AVFoundation -framework Carbon -framework MediaPlayer -framework ServiceManagement \
         macos/main.m "target/$target/release/libbrown_noise_core.a" -o "$part"
     strip -x "$part"

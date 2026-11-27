@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nois.sigma-inc.work/sitemap.xml

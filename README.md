@@ -2,21 +2,17 @@
 
 <h1 align="center">Nois for Mac</h1>
 <p align="center"><strong>Replace music with focus.</strong></p>
-<p align="center"><a href="https://nois.sigma-inc.work/">Website</a> · <a href="https://github.com/bswiderski-code/nois/releases/download/v2.0.0-preview.1/Nois.dmg">Download for Mac</a></p>
+<p align="center"><a href="https://nois.sigma-inc.work/">Website</a> · <a href="https://github.com/bswiderski-code/nois/releases/download/v2.1.0-rc.1/Nois.dmg">Download for Mac</a></p>
 
 ---
 
-You open Spotify to drown out the room.
+If you put music on to drown out the room, you might only need background sound.
 
-Then you skip a song, look for a better playlist, or wait for the chorus.
+Lyrics can compete with what you’re reading or writing.
 
-Music can be a quick hit of stimulation, like scrolling or ordering fast food.
+Tracks and playlists give you something else to manage.
 
-Calling it a focus playlist doesn’t make it less distracting.
-
-If all you need is background sound, skip the streaming app.
-
-Nois plays steady brown noise from your menu bar.
+Nois plays steady brown or white noise from your Mac’s menu bar.
 
 ## Install
 
@@ -26,7 +22,7 @@ Nois plays steady brown noise from your menu bar.
 
 **macOS 13+ · Apple Silicon & Intel · No Dock icon**
 
-The current [GitHub preview](https://github.com/bswiderski-code/nois/releases/tag/v2.0.0-preview.1) is not notarized.
+The [2.1 release candidate](https://github.com/bswiderski-code/nois/releases/tag/v2.1.0-rc.1) is not notarized. macOS may block the first launch.
 
 ## Controls
 
@@ -38,7 +34,7 @@ The current [GitHub preview](https://github.com/bswiderski-code/nois/releases/ta
 
 Pick brown or white noise and a cutoff under **Sound**.
 
-Change a key binding under **Edit Shortcuts…**.
+Change shortcuts, media keys, or **Open at Login** under **Settings…**.
 
 The Mac’s ⏯ key works when Nois is the active Now Playing app.
 
@@ -46,18 +42,18 @@ The Mac’s ⏯ key works when Nois is the active Now Playing app.
 
 | State | RAM | CPU |
 |:--|--:|--:|
-| Fresh idle | 7.90 MiB | 0.012% |
-| Playing | 11.62 MiB | 0.358% |
-| Stopped | 11.70 MiB | 0.015% |
-| Idle after 20 start/stop cycles | 12.25 MiB | 0.018% |
+| Fresh idle | 7.92 MiB | 0.012% |
+| Playing | 11.24 MiB | 0.350% |
+| Stopped | 11.21 MiB | 0.011% |
+| Idle after 20 start/stop cycles | 11.62 MiB | 0.017% |
 
-Nois 2.0.0, macOS 15.3.1, Intel Core i7-8700, media keys on.
+Optimized 2.1 audio engine on macOS 15.3.1, Intel Core i7-8700, media keys on.
 
 RAM is median macOS physical footprint; CPU is median % of one logical core.
 
 The probe renders real Core Audio output with the final mixer muted.
 
-[Raw measurements and reproduction steps](bench/results/README.md)
+[Before/after results and raw measurements](bench/results/OPTIMIZATION.md)
 
 ## Build
 

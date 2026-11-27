@@ -1,13 +1,13 @@
 # Nois release checklist
 
-## GitHub preview
+## Published releases
 
 - Repository: `bswiderski-code/nois`.
-- Release: `v2.0.0-preview.1`, marked as a prerelease.
+- Current: `v2.1.0-rc.1`, marked as a prerelease pending Apple notarization.
+- Previous: `v2.0.0-preview.1`.
 - Assets: `Nois.dmg` and `SHA256SUMS.txt`.
-- The DMG is ad hoc signed and not notarized.
 - Raw Intel benchmarks and reproduction steps are in `bench/results/`.
-- No open-source license is granted with this preview.
+- Publishing the source does not grant an open-source license.
 
 ## Before a stable release
 

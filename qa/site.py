@@ -17,24 +17,36 @@ with sync_playwright() as browser:
         assert page.goto(base).ok
         assert page.locator('h1').inner_text() == 'Nois for Mac.'
         assert page.locator('hr').count() == 1 and page.locator('script, nav, button, footer').count() == 0
-        assert page.locator('.thoughts p').count() == 6
+        assert page.locator('.thoughts li').count() == 3
+        assert not page.locator('#why').is_visible()
+        assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior === 'smooth'")
         assert page.locator('tbody tr').count() == 4
-        assert page.get_by_role('link', name='Source and raw results on GitHub').get_attribute('href') == 'https://github.com/bswiderski-code/nois'
+        assert page.locator('.source').get_attribute('href') == 'https://github.com/bswiderski-code/nois'
         assert page.evaluate('document.documentElement.scrollWidth === window.innerWidth'), label
         assert page.evaluate("document.querySelector('.icon').naturalWidth > 0")
         assert page.evaluate("getComputedStyle(document.body).backgroundColor === 'rgb(11, 11, 11)'")
         link = page.get_by_role('link', name='Download for Mac')
-        assert link.get_attribute('href') in ('Nois.dmg', 'https://github.com/bswiderski-code/nois/releases/download/v2.0.0-preview.1/Nois.dmg')
+        assert link.get_attribute('href') == 'https://github.com/bswiderski-code/nois/releases/download/v2.1.0-rc.1/Nois.dmg'
         page.keyboard.press('Tab')
         assert link.evaluate("a => a === document.activeElement && getComputedStyle(a).outlineStyle === 'solid'")
+        why_link = page.get_by_role('link', name='why would i want to remove music?', exact=True)
+        primary, secondary = link.bounding_box(), why_link.bounding_box()
+        assert abs(primary['width'] - secondary['width']) < 1
+        assert abs(primary['x'] - secondary['x']) < 1
+        assert primary['y'] + primary['height'] < secondary['y']
+        page.screenshot(path=out / f'{label}.png', full_page=True)
         page.keyboard.press('Tab')
-        read_more = page.get_by_role('link', name='Read more')
-        assert read_more.evaluate('a => a === document.activeElement')
+        assert why_link.evaluate('a => a === document.activeElement')
+        if label == 'narrow':
+            page.emulate_media(reduced_motion='reduce')
+            assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior === 'auto'")
         page.keyboard.press('Enter')
         assert page.evaluate('location.hash') == '#why'
-        assert page.locator('#why').evaluate('target => target.getBoundingClientRect().top < innerHeight')
-        page.evaluate('window.scrollTo(0,0)')
-        page.screenshot(path=out / f'{label}.png', full_page=True)
+        page.locator('#why').wait_for(state='visible')
+        page.wait_for_function("() => document.getElementById('why').getBoundingClientRect().top < innerHeight / 2 && scrollY > 0")
+        page.screenshot(path=out / f'{label}-expanded.png', full_page=True)
+        page.go_back()
+        assert not page.locator('#why').is_visible()
         if label == 'desktop' and '--download' in sys.argv[3:]:
             with page.expect_download() as event:
                 link.click()

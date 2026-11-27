@@ -15,7 +15,7 @@ app="$build/Nois Usage Probe.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cargo build --release --offline --locked
 /usr/bin/xcrun --sdk macosx clang -arch "$(uname -m)" -fobjc-arc -fblocks -Os -Wall -Wextra -Werror \
-    -mmacosx-version-min="$MACOSX_DEPLOYMENT_TARGET" -Wl,-dead_strip \
+    -mmacosx-version-min="$MACOSX_DEPLOYMENT_TARGET" -Wl,-dead_strip,-exported_symbol,_main \
     -framework AppKit -framework AVFoundation -framework Carbon -framework MediaPlayer -framework ServiceManagement \
     bench/usage.m target/release/libbrown_noise_core.a -o "$app/Contents/MacOS/NoisUsage"
 cp macos/Info.plist "$app/Contents/Info.plist"

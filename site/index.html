@@ -3,12 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nois for Mac — Replace music with focus</title>
-<meta name="description" content="Brown and white noise in your Mac’s menu bar.">
+<title>Nois for Mac — Brown and White Noise for Focus</title>
+<meta name="description" content="Download Nois, a lightweight macOS menu bar app for brown and white noise. Works offline on Intel and Apple Silicon.">
 <meta name="theme-color" content="#0B0B0B">
-<meta property="og:title" content="Nois for Mac">
-<meta property="og:description" content="Brown and white noise in your Mac’s menu bar.">
+<meta property="og:site_name" content="Nois">
+<meta property="og:title" content="Nois for Mac — Brown and White Noise for Focus">
+<meta property="og:description" content="Brown noise for focus. Right in your Mac’s menu bar.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://nois.sigma-inc.work/">
+<meta property="og:image" content="https://nois.sigma-inc.work/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nois for Mac. Brown noise for focus.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://nois.sigma-inc.work/">
 <link rel="icon" href="nois.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -23,37 +30,34 @@
   <section class="app" aria-label="Nois for Mac download">
     <img src="nois.svg" width="112" height="112" alt="" class="icon">
     <div class="actions">
-      <a class="download" href="https://github.com/bswiderski-code/nois/releases/download/v2.0.0-preview.1/Nois.dmg">
+      <a class="download" href="https://github.com/bswiderski-code/nois/releases/download/v2.1.0-rc.1/Nois.dmg">
         Download for Mac
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <a class="read-more" href="#why">Read more <span aria-hidden="true">↓</span></a>
+      <a class="read-more" href="#why">why would i want to remove music?</a>
     </div>
     <p class="compatibility">macOS 13+ · Apple Silicon &amp; Intel</p>
-    <p class="preview">Preview build · Not notarized</p>
+    <p class="preview">2.1 release candidate · Not notarized</p>
   </section>
-  <section id="why" class="details" aria-labelledby="why-title">
-    <h2 id="why-title">Replace music with focus<span>.</span></h2>
-    <div class="thoughts">
-      <p>You open Spotify to drown out the room.</p>
-      <p>Then you skip a song, look for a better playlist, or wait for the chorus.</p>
-      <p>Music can be a quick hit of stimulation, like scrolling or ordering fast food.</p>
-      <p>Calling it a focus playlist doesn’t make it less distracting.</p>
-      <p>If all you need is background sound, skip the streaming app.</p>
-      <p>Nois plays steady brown noise from your menu bar.</p>
-    </div>
+  <section id="why" class="details" aria-labelledby="why-title" tabindex="-1">
+    <h2 id="why-title">Why work without music<span>?</span></h2>
+    <ul class="thoughts">
+      <li>Lyrics can compete with what you’re reading or writing.</li>
+      <li>Changing tracks or choosing a playlist interrupts your work.</li>
+      <li>Steady brown noise can mask background sounds without giving you a song to follow.</li>
+    </ul>
     <div class="metrics" aria-labelledby="bench-title">
       <h3 id="bench-title">Benchmarks</h3>
       <table aria-describedby="bench-note">
         <thead><tr><th scope="col">State</th><th scope="col">RAM</th><th scope="col">CPU</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Fresh idle</th><td>7.90 MiB</td><td>0.012%</td></tr>
-          <tr><th scope="row">Playing</th><td>11.62 MiB</td><td>0.358%</td></tr>
-          <tr><th scope="row">Stopped</th><td>11.70 MiB</td><td>0.015%</td></tr>
-          <tr><th scope="row">After 20 cycles</th><td>12.25 MiB</td><td>0.018%</td></tr>
+          <tr><th scope="row">Fresh idle</th><td>7.92 MiB</td><td>0.012%</td></tr>
+          <tr><th scope="row">Playing</th><td>11.24 MiB</td><td>0.350%</td></tr>
+          <tr><th scope="row">Stopped</th><td>11.21 MiB</td><td>0.011%</td></tr>
+          <tr><th scope="row">After 20 cycles</th><td>11.62 MiB</td><td>0.017%</td></tr>
         </tbody>
       </table>
-      <p id="bench-note">Medians on Intel i7-8700, macOS 15.3.1, media keys on.<br>RAM is physical footprint. CPU is a share of one logical core.</p>
+      <p id="bench-note">Optimized 2.1 audio engine on Intel i7-8700, macOS 15.3.1.<br>RAM is physical footprint. CPU is a share of one logical core.</p>
     </div>
     <a class="source" href="https://github.com/bswiderski-code/nois">Source and raw results on GitHub <span aria-hidden="true">↗</span></a>
   </section>
