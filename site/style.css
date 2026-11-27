@@ -30,20 +30,13 @@ hr { margin: 0 auto; width: min(100%, 540px); border: 0; border-top: 1px solid c
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .details { max-width: 540px; margin: 20px auto 0; padding: var(--band) 0 0; border-top: 1px solid #333; text-align: left; scroll-margin-top: 24px; }
 .details:not(:target) { display: none; }
+.details:target { min-block-size: calc(100svh - var(--band) - 24px); }
 .details:focus { outline: none; }
 .details:focus-visible h2 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .15em; }
 .details h2 { margin: 0 0 24px; font-size: clamp(30px, 6vw, 45.51px); line-height: 1.06; letter-spacing: -1.82px; }
 .details h2 span { color: var(--accent); }
 .thoughts { display: grid; gap: 12px; margin: 0; padding-inline-start: 20px; color: #fffcec; font: 350 17px/1.54 "ABC Oracle", var(--system); letter-spacing: -.25px; }
 .thoughts li::marker { color: var(--muted); }
-.metrics { margin: 40px 0 24px; }
-.metrics h3 { margin: 0 0 12px; font-size: 20px; font-weight: 500; }
-.metrics table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-.metrics th, .metrics td { padding: 10px 0 10px 8px; border-bottom: 1px solid #333; font-weight: 500; text-align: right; white-space: nowrap; }
-.metrics tr > :first-child { padding-left: 0; text-align: left; }
-.metrics thead, #bench-note { color: var(--muted); }
-#bench-note { font-size: 13px; line-height: 1.55; }
-.source { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; color: var(--ink); text-underline-offset: 4px; font-size: 14px; }
 .compatibility, .preview { margin: 12px 0 0; font-size: 12px; font-weight: 600; letter-spacing: .4px; color: var(--muted); }
 .preview { margin-top: 4px; font-weight: 400; letter-spacing: 0; }
 @media (min-width: 768px) { main { padding-inline: 61px; } }

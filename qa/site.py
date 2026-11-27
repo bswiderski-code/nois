@@ -20,8 +20,8 @@ with sync_playwright() as browser:
         assert page.locator('.thoughts li').count() == 3
         assert not page.locator('#why').is_visible()
         assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior === 'smooth'")
-        assert page.locator('tbody tr').count() == 4
-        assert page.locator('.source').get_attribute('href') == 'https://github.com/bswiderski-code/nois'
+        assert page.locator('table, .metrics').count() == 0
+        assert 'benchmark' not in page.locator('main').text_content().lower()
         assert page.evaluate('document.documentElement.scrollWidth === window.innerWidth'), label
         assert page.evaluate("document.querySelector('.icon').naturalWidth > 0")
         assert page.evaluate("getComputedStyle(document.body).backgroundColor === 'rgb(11, 11, 11)'")
