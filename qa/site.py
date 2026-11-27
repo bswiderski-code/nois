@@ -17,7 +17,7 @@ with sync_playwright() as browser:
         assert page.goto(base).ok
         assert page.locator('h1').inner_text() == 'Nois for Mac.'
         assert page.locator('hr').count() == 1 and page.locator('script, nav, button, footer').count() == 0
-        assert page.locator('.thoughts li').count() == 3
+        assert page.locator('.thoughts li').count() == 4
         assert not page.locator('#why').is_visible()
         assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior === 'smooth'")
         assert page.locator('table, .metrics').count() == 0
@@ -26,10 +26,10 @@ with sync_playwright() as browser:
         assert page.evaluate("document.querySelector('.icon').naturalWidth > 0")
         assert page.evaluate("getComputedStyle(document.body).backgroundColor === 'rgb(11, 11, 11)'")
         link = page.get_by_role('link', name='Download for Mac')
-        assert link.get_attribute('href') == 'https://github.com/bswiderski-code/nois/releases/download/v2.1.0-rc.1/Nois.dmg'
+        assert link.get_attribute('href') == 'https://github.com/bswiderski-code/nois/releases/latest/download/Nois.dmg'
         page.keyboard.press('Tab')
         assert link.evaluate("a => a === document.activeElement && getComputedStyle(a).outlineStyle === 'solid'")
-        why_link = page.get_by_role('link', name='why would i want to remove music?', exact=True)
+        why_link = page.get_by_role('link', name='Why would I want to remove music?', exact=True)
         primary, secondary = link.bounding_box(), why_link.bounding_box()
         assert abs(primary['width'] - secondary['width']) < 1
         assert abs(primary['x'] - secondary['x']) < 1

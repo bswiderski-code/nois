@@ -4,7 +4,7 @@ Measured on Intel Core i7-8700, macOS 15.3.1, using the same soundcore Q30 outpu
 
 ## Package size
 
-The package-size comparison below was captured on the optimized build before the Settings panel was added. The 2.1 release candidate ships the same audio engine.
+The package-size comparison below was captured on the optimized build before the Settings panel was added. The 2.1 release ships the same audio engine.
 
 | Artifact | Baseline | Optimized |
 |:--|--:|--:|

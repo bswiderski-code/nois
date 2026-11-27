@@ -3,13 +3,13 @@
 ## Published releases
 
 - Repository: `bswiderski-code/nois`.
-- Current: `v2.1.0-rc.1`, marked as a prerelease pending Apple notarization.
+- Current: `v2.1.0`, published as a regular release. The installer is not notarized.
 - Previous: `v2.0.0-preview.1`.
 - Assets: `Nois.dmg` and `SHA256SUMS.txt`.
 - Raw Intel benchmarks and reproduction steps are in `bench/results/`.
 - Publishing the source does not grant an open-source license.
 
-## Before a stable release
+## Before shipping a notarized release
 
 1. Decide what license to grant for the source, if any.
 2. Test the installed app on Intel and Apple Silicon hardware.

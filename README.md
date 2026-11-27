@@ -2,7 +2,7 @@
 
 <h1 align="center">Nois for Mac</h1>
 <p align="center"><strong>Replace music with focus.</strong></p>
-<p align="center"><a href="https://nois.sigma-inc.work/">Website</a> · <a href="https://github.com/bswiderski-code/nois/releases/download/v2.1.0-rc.1/Nois.dmg">Download for Mac</a></p>
+<p align="center"><a href="https://nois.sigma-inc.work/">Website</a> · <a href="https://github.com/bswiderski-code/nois/releases/latest/download/Nois.dmg">Download for Mac</a></p>
 
 ---
 
@@ -22,7 +22,7 @@ Nois plays steady brown or white noise from your Mac’s menu bar.
 
 **macOS 13+ · Apple Silicon & Intel · No Dock icon**
 
-The [2.1 release candidate](https://github.com/bswiderski-code/nois/releases/tag/v2.1.0-rc.1) is not notarized. macOS may block the first launch.
+The [2.1 release](https://github.com/bswiderski-code/nois/releases/tag/v2.1.0) is not notarized. macOS may block the first launch.
 
 ## Controls
 
