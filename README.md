@@ -6,13 +6,13 @@
 
 ---
 
-If you put music on to drown out the room, you might only need background sound.
+Music can be a quick dopamine hit, like fast food, porn, or social media.
 
-Lyrics can compete with what you’re reading or writing.
+We notice the scroll. We rarely question the playlist we call “focus.”
 
-Tracks and playlists give you something else to manage.
+Music can lift your mood, wind you up, or pull you down before you notice.
 
-Nois plays steady brown or white noise from your Mac’s menu bar.
+If all you want is to block out the room, Nois plays steady brown or white noise from your Mac’s menu bar.
 
 ## Install
 

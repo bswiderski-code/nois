@@ -17,7 +17,11 @@ with sync_playwright() as browser:
         assert page.goto(base).ok
         assert page.locator('h1').inner_text() == 'Nois for Mac.'
         assert page.locator('hr').count() == 1 and page.locator('script, nav, button, footer').count() == 0
-        assert page.locator('.thoughts li').count() == 4
+        assert page.locator('.argument').count() == 3
+        assert page.locator('.comparison figcaption').text_content().endswith('Not a measurement.')
+        assert page.get_by_role('link', name='Version 2.1.0 · Release notes').get_attribute('href').endswith('/releases/latest')
+        assert 'not notarized' not in page.locator('main').text_content().lower()
+        assert page.locator('.signal-trace').evaluate("path => getComputedStyle(path).animationName") == 'draw'
         assert not page.locator('#why').is_visible()
         assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior === 'smooth'")
         assert page.locator('table, .metrics').count() == 0
@@ -40,6 +44,7 @@ with sync_playwright() as browser:
         if label == 'narrow':
             page.emulate_media(reduced_motion='reduce')
             assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior === 'auto'")
+            assert page.locator('.signal-trace').evaluate("path => getComputedStyle(path).animationName") == 'none'
         page.keyboard.press('Enter')
         assert page.evaluate('location.hash') == '#why'
         page.locator('#why').wait_for(state='visible')
